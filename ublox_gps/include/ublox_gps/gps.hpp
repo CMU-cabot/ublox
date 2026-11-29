@@ -570,10 +570,10 @@ bool Gps::configure(const ConfigT& message, bool wait) {
     return false;
   }
   // Send the message to the device
-  worker_->send(out.data(), writer.end() - out.data());
+  const bool sent = worker_->send(out.data(), writer.end() - out.data());
 
   if (!wait) {
-    return true;
+    return sent;
   }
 
   // Wait for an acknowledgment and return whether or not it was received
